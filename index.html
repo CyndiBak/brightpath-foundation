@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bright Path Foundation</title>
+<style>
+:root{--bg:#fbf8f3;--surface:#ffffff;--text:#1f2a2e;--muted:#5d6b70;--brand:#1f7a6d;--brand-ink:#ffffff;--accent:#e8964a;--line:#e6dfd3;--soft:#eef5f2;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#14191b;--surface:#1c2326;--text:#eef2f1;--muted:#a3b2b6;--brand:#4fc3b0;--brand-ink:#0d1a18;--accent:#f0a766;--line:#2c3639;--soft:#1a2a28}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#14191b;--surface:#1c2326;--text:#eef2f1;--muted:#a3b2b6;--brand:#4fc3b0;--brand-ink:#0d1a18;--accent:#f0a766;--line:#2c3639;--soft:#1a2a28}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 Georgia,"Times New Roman",serif}
+h1,h2,h3,.sans,button,input,textarea,nav{font-family:"Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--surface);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--surface);border-bottom:1px solid var(--line)}
+.bar{max-width:1050px;margin:auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{font:700 19px "Segoe UI",system-ui,sans-serif;color:var(--brand);text-decoration:none}
+nav{display:flex;gap:18px;align-items:center;flex-wrap:wrap;font-size:15px}
+nav a{color:var(--text);text-decoration:none}nav a:hover{color:var(--brand)}
+.btn{display:inline-block;background:var(--brand);color:var(--brand-ink);border:0;padding:12px 24px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none;cursor:pointer}
+.btn.alt{background:transparent;color:var(--brand);border:2px solid var(--brand)}
+nav .btn{padding:8px 18px;font-size:14px;color:var(--brand-ink)}
+section{max-width:1050px;margin:auto;padding:64px 20px}
+h2{font-size:clamp(26px,4vw,36px);margin:0 0 12px;line-height:1.2}
+.lead{color:var(--muted);max-width:620px}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center;padding-top:56px}
+.hero h1{font-size:clamp(34px,6vw,54px);line-height:1.1;margin:0 0 16px}
+.hero h1 span{color:var(--brand)}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.art{background:var(--soft);border-radius:28px;aspect-ratio:1/1;display:grid;place-items:center;border:1px solid var(--line)}
+.stats{background:var(--soft);border-block:1px solid var(--line)}
+.stats .in{max-width:1050px;margin:auto;padding:32px 20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:20px;text-align:center}
+.stats b{display:block;font:700 34px "Segoe UI",system-ui,sans-serif;color:var(--brand)}
+.stats small{color:var(--muted);font-family:"Segoe UI",system-ui,sans-serif}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin-top:28px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px}
+.card .ic{font-size:30px}.card h3{margin:8px 0 6px;font-size:19px}.card p{margin:0;color:var(--muted);font-size:16px}
+.fund{margin-top:24px;display:grid;gap:14px;max-width:640px}
+.row{display:grid;grid-template-columns:150px 1fr 44px;gap:12px;align-items:center;font:15px "Segoe UI",system-ui,sans-serif}
+.track{background:var(--line);border-radius:99px;height:12px;overflow:hidden}.track i{display:block;height:100%;background:var(--brand);border-radius:99px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:32px;max-width:640px}
+.amts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+.amts button{padding:14px 0;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--text);font-size:17px;font-weight:600;cursor:pointer}
+.amts button[aria-pressed="true"]{border-color:var(--brand);background:var(--soft);color:var(--brand)}
+.tog{display:inline-flex;border:2px solid var(--line);border-radius:999px;overflow:hidden}
+.tog button{border:0;background:transparent;color:var(--text);padding:8px 20px;font-size:15px;cursor:pointer}
+.tog button[aria-pressed="true"]{background:var(--brand);color:var(--brand-ink)}
+label{display:block;font:600 14px "Segoe UI",system-ui,sans-serif;margin:14px 0 6px}
+input,textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-size:16px}
+input:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+textarea{min-height:130px;resize:vertical}
+.note{font:14px "Segoe UI",system-ui,sans-serif;color:var(--muted);margin-top:14px}
+#msg{display:none;margin-top:14px;padding:12px 16px;border-radius:12px;background:var(--soft);color:var(--text);font:15px "Segoe UI",system-ui,sans-serif}
+footer{border-top:1px solid var(--line);background:var(--surface);text-align:center;padding:28px 20px;color:var(--muted);font:14px "Segoe UI",system-ui,sans-serif}
+.sample{background:var(--accent);color:#1f2a2e;text-align:center;font:600 13px "Segoe UI",system-ui,sans-serif;padding:6px}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.art{max-width:300px;aspect-ratio:4/3}.row{grid-template-columns:110px 1fr 40px}nav a:not(.btn){display:none}}
+.tools{display:flex;gap:8px;align-items:center}
+.tbtn{border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:999px;padding:6px 14px;font:600 14px "Segoe UI",system-ui,sans-serif;cursor:pointer}
+.tbtn[aria-pressed="true"]{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+#a11yPanel{display:none;position:absolute;right:20px;top:100%;margin-top:6px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px;gap:8px;min-width:220px;max-width:calc(100vw - 40px);box-shadow:0 8px 24px rgba(0,0,0,.18);z-index:20}
+#a11yPanel.open{display:grid}
+#a11yPanel .tbtn{text-align:left;border-radius:12px;padding:10px 14px}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:28px}
+.gal figure{margin:0}
+.tile{aspect-ratio:4/3;border-radius:18px;display:grid;place-items:center;font-size:52px;background:linear-gradient(135deg,var(--soft),var(--line));border:1px solid var(--line)}
+.gal figure:nth-child(3n+2) .tile{background:linear-gradient(135deg,var(--soft),var(--accent))}
+.gal figcaption{font:15px "Segoe UI",system-ui,sans-serif;color:var(--muted);margin-top:8px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+html.a11y-large body{font-size:21px}
+html.a11y-large nav,html.a11y-large .tbtn{font-size:17px}
+html.a11y-large .btn,html.a11y-large input,html.a11y-large textarea,html.a11y-large .note,html.a11y-large .row,html.a11y-large .gal figcaption,html.a11y-large label,html.a11y-large #msg,html.a11y-large #cmsg{font-size:18px}
+html.a11y-contrast[lang]{color-scheme:dark;--bg:#000;--surface:#000;--text:#fff;--muted:#fff;--brand:#ffe600;--brand-ink:#000;--accent:#ffe600;--line:#fff;--soft:#111}
+html.a11y-contrast a{text-decoration:underline}
+html.a11y-font *{font-family:Verdana,Tahoma,Arial,sans-serif!important;letter-spacing:.02em}
+html.a11y-links a{text-decoration:underline!important}
+</style>
+</head>
+<body>
+<div class="sample">Sample design: names, numbers and text are placeholders</div>
+<header><div class="bar">
+<a class="logo" href="#top">🌱 Bright Path Foundation</a>
+<nav><a href="#about">About</a><a href="#work">Our work</a><a href="#photos">Photos</a><a href="#funds">Transparency</a><a href="#contact">Contact</a><a class="btn" href="#donate">Donate</a>
+<div class="tools"><button class="tbtn" id="langBtn" type="button">FR</button><button class="tbtn" id="a11yBtn" type="button" aria-expanded="false" aria-controls="a11yPanel">♿ <span>Accessibility</span></button>
+<div id="a11yPanel" role="group" aria-label="Accessibility options"><button class="tbtn" type="button" data-k="large" aria-pressed="false">Larger text</button><button class="tbtn" type="button" data-k="contrast" aria-pressed="false">High contrast</button><button class="tbtn" type="button" data-k="font" aria-pressed="false">Readable font</button><button class="tbtn" type="button" data-k="links" aria-pressed="false">Underline links</button><button class="tbtn" type="button" id="a11yReset">Reset</button></div></div></nav>
+</div></header>
+
+<main id="top">
+<section class="hero">
+<div>
+<h1 data-en="Every child deserves a <span>bright path</span> forward." data-fr="Chaque enfant mérite un <span>avenir lumineux</span>.">Every child deserves a <span>bright path</span> forward.</h1>
+<p class="lead">We are a new charitable foundation helping families build stronger futures through education, nutrition and community support.</p>
+<div class="cta"><a class="btn" href="#donate">Give today</a><a class="btn alt" href="#about">Learn more</a></div>
+</div>
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 200 200" width="70%" role="img"><circle cx="100" cy="100" r="78" fill="var(--accent)" opacity=".25"/><path d="M100 150V90" stroke="var(--brand)" stroke-width="8" stroke-linecap="round"/><path d="M100 100c-30 0-44-18-44-40 28 0 44 14 44 40z" fill="var(--brand)"/><path d="M100 118c28 0 40-16 40-36-26 0-40 12-40 36z" fill="var(--brand)" opacity=".7"/></svg>
+</div>
+</section>
+
+<div class="stats"><div class="in">
+<div><b>1,200</b><small>meals shared (sample)</small></div>
+<div><b>85</b><small>students supported</small></div>
+<div><b>40</b><small>volunteers</small></div>
+<div><b>92%</b><small>of gifts fund programs</small></div>
+</div></div>
+
+<section id="about">
+<h2>Who we are</h2>
+<p class="lead">Bright Path was founded by neighbours who saw a gap and decided to close it. We are small on purpose: every decision is made close to the people we serve, and every donor can see where their gift goes.</p>
+</section>
+
+<section id="work" style="padding-top:0">
+<h2>Our work</h2>
+<div class="cards">
+<div class="card"><div class="ic">📚</div><h3>Learning support</h3><p>Tutoring, school supplies and scholarships so no student falls behind for lack of resources.</p></div>
+<div class="card"><div class="ic">🍎</div><h3>Healthy meals</h3><p>Weekly food boxes and school breakfast programs for families in need.</p></div>
+<div class="card"><div class="ic">🤝</div><h3>Community care</h3><p>Volunteer networks that connect neighbours with practical help when it matters.</p></div>
+</div>
+</section>
+
+<section id="photos" style="padding-top:0">
+<h2>In our community</h2>
+<p class="lead">Moments from the neighbourhood programs your gifts make possible.</p>
+<div class="gal">
+<figure><div class="tile" aria-hidden="true">📚</div><figcaption>Homework club after school</figcaption></figure>
+<figure><div class="tile" aria-hidden="true">🍎</div><figcaption>Packing weekly food boxes</figcaption></figure>
+<figure><div class="tile" aria-hidden="true">🤝</div><figcaption>Volunteers at our launch day</figcaption></figure>
+<figure><div class="tile" aria-hidden="true">🎒</div><figcaption>Back-to-school supplies drive</figcaption></figure>
+<figure><div class="tile" aria-hidden="true">🌱</div><figcaption>Community garden</figcaption></figure>
+<figure><div class="tile" aria-hidden="true">🎶</div><figcaption>Neighbourhood music night</figcaption></figure>
+</div>
+<p class="note">Placeholder tiles: your real photos will go here.</p>
+</section>
+
+<section id="funds" style="padding-top:0">
+<h2>Where your gift goes</h2>
+<p class="lead">Honest reporting builds trust. Here is how each dollar is used (sample figures).</p>
+<div class="fund">
+<div class="row"><span>Programs</span><div class="track"><i style="width:80%"></i></div><b>80%</b></div>
+<div class="row"><span>Direct aid</span><div class="track"><i style="width:12%"></i></div><b>12%</b></div>
+<div class="row"><span>Operations</span><div class="track"><i style="width:8%"></i></div><b>8%</b></div>
+</div>
+</section>
+
+<section id="donate" style="background:var(--soft);max-width:none;border-block:1px solid var(--line)">
+<div style="max-width:1050px;margin:auto">
+<h2>Make a donation</h2>
+<p class="lead">Your gift, large or small, goes straight to the families we serve.</p>
+<div class="panel" style="margin-top:24px">
+<div class="tog" role="group" aria-label="Frequency"><button id="f1" aria-pressed="true">One-time</button><button id="f2" aria-pressed="false">Monthly</button></div>
+<div class="amts" id="amts" role="group" aria-label="Amount">
+<button aria-pressed="false">$25</button><button aria-pressed="true">$50</button><button aria-pressed="false">$100</button><button aria-pressed="false">$250</button>
+</div>
+<label for="custom">Or enter another amount</label>
+<input id="custom" type="number" min="1" placeholder="$ amount" inputmode="decimal">
+<p style="margin:20px 0 0"><button class="btn" id="give">Donate $50 once</button></p>
+<p class="note">🔒 On the live site this button opens a secure payment page (for example CanadaHelps or Stripe). The site never handles card details.</p>
+<div id="msg" role="status"></div>
+</div></div>
+</section>
+
+<section id="contact">
+<h2>Contact &amp; suggestions</h2>
+<p class="lead">Questions, ideas or a way you’d like to help? We read every message.</p>
+<div class="panel" style="margin-top:24px">
+<form id="cf" novalidate>
+<label for="n">Your name</label><input id="n" required>
+<label for="e">Your email</label><input id="e" type="email" required>
+<label for="t">Message or suggestion</label><textarea id="t" required></textarea>
+<p style="margin:20px 0 0"><button class="btn" type="submit">Send message</button></p>
+<div id="cmsg" role="status" style="display:none;margin-top:14px;padding:12px 16px;border-radius:12px;background:var(--soft);font:15px 'Segoe UI',system-ui,sans-serif"></div>
+</form>
+</div>
+</section>
+</main>
+
+<footer>© 2026 Bright Path Foundation · Registered charity no. 000000000 RR0001 (placeholder)<br>Privacy · Accessibility · info@brightpath.example</footer>
+
+<script>
+(function(){
+var freq="once",amt=50,give=document.getElementById("give"),custom=document.getElementById("custom"),msg=document.getElementById("msg");
+var fr=function(){return document.documentElement.lang==="fr"};
+function upd(){give.textContent=fr()?("Faire un don de "+amt+" $"+(freq==="once"?" (unique)":" par mois")):("Donate $"+amt+(freq==="once"?" once":" monthly"))}
+window.refreshGive=upd;
+function pick(group,fn){group.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
+group.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});fn(b)})}
+pick(document.getElementById("amts"),function(b){amt=parseInt(b.textContent.replace("$",""),10);custom.value="";upd()});
+var f1=document.getElementById("f1"),f2=document.getElementById("f2");
+[f1,f2].forEach(function(b){b.addEventListener("click",function(){freq=b===f1?"once":"monthly";f1.setAttribute("aria-pressed",b===f1);f2.setAttribute("aria-pressed",b===f2);upd()})});
+custom.addEventListener("input",function(){var v=parseFloat(custom.value);if(v>0){amt=v;document.querySelectorAll("#amts button").forEach(function(x){x.setAttribute("aria-pressed","false")});upd()}});
+give.addEventListener("click",function(){msg.style.display="block";msg.textContent=fr()?("Merci! Sur le site réel, vous seriez maintenant dirigé vers une page de paiement sécurisée pour votre don "+(freq==="once"?"unique":"mensuel")+" de "+amt+" $."):("Thank you! In the live site you would now be taken to a secure payment page for your $"+amt+" "+(freq==="once"?"one-time":"monthly")+" gift.")});
+document.getElementById("cf").addEventListener("submit",function(e){e.preventDefault();
+var n=document.getElementById("n").value.trim(),em=document.getElementById("e").value.trim(),t=document.getElementById("t").value.trim(),c=document.getElementById("cmsg");
+c.style.display="block";
+if(!n||!em||!t||em.indexOf("@")<1){c.textContent=fr()?"Veuillez indiquer votre nom, un courriel valide et un message.":"Please fill in your name, a valid email and a message.";return}
+c.textContent=fr()?("Merci, "+n+"! Dans cet exemple, rien n’est envoyé. Sur le site réel, le message est transmis par courriel à la fondation."):("Thank you, "+n+"! In this sample nothing is sent. On the live site the message is emailed to the foundation.")})
+})();
+</script>
+<script>
+(function(){
+var D={
+"Sample design: names, numbers and text are placeholders":"Maquette : les noms, chiffres et textes sont des exemples",
+"About":"À propos","Our work":"Notre travail","Photos":"Photos","Transparency":"Transparence","Contact":"Contact","Donate":"Faire un don",
+"Accessibility":"Accessibilité","Larger text":"Texte plus grand","High contrast":"Contraste élevé","Readable font":"Police lisible","Underline links":"Souligner les liens","Reset":"Réinitialiser",
+"Give today":"Donnez aujourd’hui","Learn more":"En savoir plus",
+"We are a new charitable foundation helping families build stronger futures through education, nutrition and community support.":"Nous sommes une nouvelle fondation caritative qui aide les familles à bâtir un avenir plus solide grâce à l’éducation, à la nutrition et au soutien communautaire.",
+"meals shared (sample)":"repas partagés (exemple)","students supported":"élèves soutenus","volunteers":"bénévoles","of gifts fund programs":"des dons financent les programmes",
+"Who we are":"Qui nous sommes",
+"Bright Path was founded by neighbours who saw a gap and decided to close it. We are small on purpose: every decision is made close to the people we serve, and every donor can see where their gift goes.":"Bright Path a été fondée par des voisins qui ont constaté un manque et ont décidé de le combler. Nous sommes petits volontairement : chaque décision est prise au plus près des gens que nous servons, et chaque donateur peut voir où va son don.",
+"Learning support":"Soutien scolaire","Tutoring, school supplies and scholarships so no student falls behind for lack of resources.":"Tutorat, fournitures scolaires et bourses pour qu’aucun élève ne prenne de retard faute de ressources.",
+"Healthy meals":"Repas santé","Weekly food boxes and school breakfast programs for families in need.":"Paniers alimentaires hebdomadaires et programmes de déjeuners scolaires pour les familles dans le besoin.",
+"Community care":"Entraide communautaire","Volunteer networks that connect neighbours with practical help when it matters.":"Des réseaux de bénévoles qui offrent une aide concrète aux voisins quand c’est important.",
+"In our community":"Dans notre communauté","Moments from the neighbourhood programs your gifts make possible.":"Des moments tirés des programmes de quartier que vos dons rendent possibles.",
+"Homework club after school":"Club de devoirs après l’école","Packing weekly food boxes":"Préparation des paniers alimentaires","Volunteers at our launch day":"Bénévoles lors de notre journée de lancement","Back-to-school supplies drive":"Collecte de fournitures scolaires","Community garden":"Jardin communautaire","Neighbourhood music night":"Soirée musicale du quartier",
+"Placeholder tiles: your real photos will go here.":"Ces vignettes sont des exemples : vos vraies photos s’afficheront ici.",
+"Where your gift goes":"Où va votre don","Honest reporting builds trust. Here is how each dollar is used (sample figures).":"La transparence crée la confiance. Voici comment chaque dollar est utilisé (chiffres d’exemple).",
+"Programs":"Programmes","Direct aid":"Aide directe","Operations":"Fonctionnement",
+"Make a donation":"Faire un don","Your gift, large or small, goes straight to the families we serve.":"Votre don, petit ou grand, va directement aux familles que nous servons.",
+"One-time":"Unique","Monthly":"Mensuel","Or enter another amount":"Ou entrez un autre montant",
+"🔒 On the live site this button opens a secure payment page (for example CanadaHelps or Stripe). The site never handles card details.":"🔒 Sur le site réel, ce bouton ouvre une page de paiement sécurisée (par exemple CanadaHelps ou Stripe). Le site ne manipule jamais les données de carte.",
+"Contact & suggestions":"Contact et suggestions","Questions, ideas or a way you’d like to help? We read every message.":"Des questions, des idées ou une façon d’aider? Nous lisons chaque message.",
+"Your name":"Votre nom","Your email":"Votre courriel","Message or suggestion":"Message ou suggestion","Send message":"Envoyer le message",
+"© 2026 Bright Path Foundation · Registered charity no. 000000000 RR0001 (placeholder)":"© 2026 Bright Path Foundation · Organisme de bienfaisance enregistré n° 000000000 RR0001 (exemple)",
+"Privacy · Accessibility · info@brightpath.example":"Confidentialité · Accessibilité · info@brightpath.example"
+};
+var root=document.documentElement,items=[],ph=document.getElementById("custom"),lb=document.getElementById("langBtn");
+var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n,k;
+while((n=w.nextNode())){k=n.nodeValue.trim();if(D[k])items.push({n:n,o:n.nodeValue,k:k})}
+var rich=document.querySelectorAll("[data-fr]");
+function setLang(l){
+root.lang=l;
+items.forEach(function(i){i.n.nodeValue=l==="fr"?i.o.replace(i.k,D[i.k]):i.o});
+rich.forEach(function(r){r.innerHTML=l==="fr"?r.getAttribute("data-fr"):r.getAttribute("data-en")});
+ph.placeholder=l==="fr"?"$ montant":"$ amount";
+lb.textContent=l==="fr"?"EN":"FR";
+lb.setAttribute("aria-label",l==="fr"?"Switch to English":"Passer au français");
+lb.setAttribute("lang",l==="fr"?"en":"fr");
+document.title=l==="fr"?"Fondation Bright Path":"Bright Path Foundation";
+if(window.refreshGive)window.refreshGive();
+try{localStorage.setItem("bp-lang",l)}catch(e){}
+}
+var saved=null;try{saved=localStorage.getItem("bp-lang")}catch(e){}
+setLang(saved||((navigator.language||"").toLowerCase().indexOf("fr")===0?"fr":"en"));
+lb.addEventListener("click",function(){setLang(root.lang==="fr"?"en":"fr")});
+var st={},keys=["large","contrast","font","links"],btn=document.getElementById("a11yBtn"),pan=document.getElementById("a11yPanel");
+try{st=JSON.parse(localStorage.getItem("bp-a11y")||"{}")}catch(e){st={}}
+function apply(){keys.forEach(function(k){root.classList.toggle("a11y-"+k,!!st[k]);var b=pan.querySelector('[data-k="'+k+'"]');if(b)b.setAttribute("aria-pressed",!!st[k])});try{localStorage.setItem("bp-a11y",JSON.stringify(st))}catch(e){}}
+pan.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;if(b.id==="a11yReset"){st={}}else{var q=b.getAttribute("data-k");st[q]=!st[q]}apply()});
+function closeP(){pan.classList.remove("open");btn.setAttribute("aria-expanded","false")}
+btn.addEventListener("click",function(){var o=pan.classList.toggle("open");btn.setAttribute("aria-expanded",o?"true":"false")});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&pan.classList.contains("open")){closeP();btn.focus()}});
+document.addEventListener("click",function(e){if(!pan.contains(e.target)&&!btn.contains(e.target))closeP()});
+apply();
+})();
+</script>
+</body>
+</html>
