@@ -155,7 +155,7 @@ html.a11y-links a{text-decoration:underline!important}
 <label for="custom">Or enter another amount</label>
 <input id="custom" type="number" min="1" placeholder="$ amount" inputmode="decimal">
 <p style="margin:20px 0 0"><button class="btn" id="give">Donate $50 once</button></p>
-<p class="note">🔒 On the live site this button opens a secure payment page (for example CanadaHelps or Stripe). The site never handles card details.</p>
+<p class="note">🔒 This button takes you to a secure hosted payment page. This site never sees your card details.</p>
 <div id="msg" role="status"></div>
 </div></div>
 </section>
@@ -179,6 +179,19 @@ html.a11y-links a{text-decoration:underline!important}
 
 <script>
 (function(){
+/* ===== DONATION LINKS (Stripe Payment Links): replace these before going live =====
+   Donate sends people to a Stripe-hosted payment page, so card details never touch this site.
+   How to get the links (Stripe Dashboard > Payment Links > New):
+   - once:    a one-time product, with "Let customers choose what to pay" turned on.
+   - monthly: a recurring product billed monthly. Stripe can't let donors choose the amount on
+              a recurring link, so give it a fixed price (for example $25/month), or make one
+              link per monthly amount later.
+   Real links look like https://buy.stripe.com/xxxxxxxx
+   Any link that still contains "PLACEHOLDER" is treated as not set, and the button only shows a message. */
+var DONATE_LINKS={
+  once:"https://buy.stripe.com/PLACEHOLDER-one-time",
+  monthly:"https://buy.stripe.com/PLACEHOLDER-monthly"
+};
 var freq="once",amt=50,give=document.getElementById("give"),custom=document.getElementById("custom"),msg=document.getElementById("msg");
 var fr=function(){return document.documentElement.lang==="fr"};
 function upd(){give.textContent=fr()?("Faire un don de "+amt+" $"+(freq==="once"?" (unique)":" par mois")):("Donate $"+amt+(freq==="once"?" once":" monthly"))}
@@ -189,7 +202,10 @@ pick(document.getElementById("amts"),function(b){amt=parseInt(b.textContent.repl
 var f1=document.getElementById("f1"),f2=document.getElementById("f2");
 [f1,f2].forEach(function(b){b.addEventListener("click",function(){freq=b===f1?"once":"monthly";f1.setAttribute("aria-pressed",b===f1);f2.setAttribute("aria-pressed",b===f2);upd()})});
 custom.addEventListener("input",function(){var v=parseFloat(custom.value);if(v>0){amt=v;document.querySelectorAll("#amts button").forEach(function(x){x.setAttribute("aria-pressed","false")});upd()}});
-give.addEventListener("click",function(){msg.style.display="block";msg.textContent=fr()?("Merci! Sur le site réel, vous seriez maintenant dirigé vers une page de paiement sécurisée pour votre don "+(freq==="once"?"unique":"mensuel")+" de "+amt+" $."):("Thank you! In the live site you would now be taken to a secure payment page for your $"+amt+" "+(freq==="once"?"one-time":"monthly")+" gift.")});
+give.addEventListener("click",function(){var url=DONATE_LINKS[freq]||"";
+if(!url||url.indexOf("PLACEHOLDER")>-1){msg.style.display="block";msg.textContent=fr()?("Le lien de paiement n’est pas encore configuré. Une fois en ligne, ce bouton ouvrira une page de paiement sécurisée pour votre don "+(freq==="once"?"unique":"mensuel")+" de "+amt+" $."):("The payment link isn’t set up yet. Once live, this button opens a secure payment page for your $"+amt+" "+(freq==="once"?"one-time":"monthly")+" gift.");return}
+msg.style.display="block";msg.textContent=fr()?("Ouverture de la page de paiement sécurisée… Veuillez y entrer "+amt+" $."):("Opening the secure payment page… Please enter $"+amt+" there.");
+window.location.href=url});
 document.getElementById("cf").addEventListener("submit",function(e){e.preventDefault();
 var n=document.getElementById("n").value.trim(),em=document.getElementById("e").value.trim(),t=document.getElementById("t").value.trim(),c=document.getElementById("cmsg");
 c.style.display="block";
@@ -218,7 +234,7 @@ var D={
 "Programs":"Programmes","Direct aid":"Aide directe","Operations":"Fonctionnement",
 "Make a donation":"Faire un don","Your gift, large or small, goes straight to the families we serve.":"Votre don, petit ou grand, va directement aux familles que nous servons.",
 "One-time":"Unique","Monthly":"Mensuel","Or enter another amount":"Ou entrez un autre montant",
-"🔒 On the live site this button opens a secure payment page (for example CanadaHelps or Stripe). The site never handles card details.":"🔒 Sur le site réel, ce bouton ouvre une page de paiement sécurisée (par exemple CanadaHelps ou Stripe). Le site ne manipule jamais les données de carte.",
+"🔒 This button takes you to a secure hosted payment page. This site never sees your card details.":"🔒 Ce bouton vous dirige vers une page de paiement sécurisée hébergée. Ce site ne voit jamais les données de votre carte.",
 "Contact & suggestions":"Contact et suggestions","Questions, ideas or a way you’d like to help? We read every message.":"Des questions, des idées ou une façon d’aider? Nous lisons chaque message.",
 "Your name":"Votre nom","Your email":"Votre courriel","Message or suggestion":"Message ou suggestion","Send message":"Envoyer le message",
 "© 2026 Bright Path Foundation · Registered charity no. 000000000 RR0001 (placeholder)":"© 2026 Bright Path Foundation · Organisme de bienfaisance enregistré n° 000000000 RR0001 (exemple)",
