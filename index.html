@@ -179,15 +179,18 @@ html.a11y-links a{text-decoration:underline!important}
 
 <script>
 (function(){
-/* ===== DONATION LINKS: replace these before going live =====
-   Donate sends people to a hosted payment page, so card details never touch this site.
-   Paste your real links below (CanadaHelps donation form, Stripe Payment Link, Zeffy, etc.).
-   - once:    page for one-time gifts
-   - monthly: page for monthly gifts (Stripe needs a separate recurring link; CanadaHelps can reuse the same form)
+/* ===== DONATION LINKS (Stripe Payment Links): replace these before going live =====
+   Donate sends people to a Stripe-hosted payment page, so card details never touch this site.
+   How to get the links (Stripe Dashboard > Payment Links > New):
+   - once:    a one-time product, with "Let customers choose what to pay" turned on.
+   - monthly: a recurring product billed monthly. Stripe can't let donors choose the amount on
+              a recurring link, so give it a fixed price (for example $25/month), or make one
+              link per monthly amount later.
+   Real links look like https://buy.stripe.com/xxxxxxxx
    Any link that still contains "PLACEHOLDER" is treated as not set, and the button only shows a message. */
 var DONATE_LINKS={
-  once:"https://example.org/PLACEHOLDER-one-time-donation-link",
-  monthly:"https://example.org/PLACEHOLDER-monthly-donation-link"
+  once:"https://buy.stripe.com/PLACEHOLDER-one-time",
+  monthly:"https://buy.stripe.com/PLACEHOLDER-monthly"
 };
 var freq="once",amt=50,give=document.getElementById("give"),custom=document.getElementById("custom"),msg=document.getElementById("msg");
 var fr=function(){return document.documentElement.lang==="fr"};
